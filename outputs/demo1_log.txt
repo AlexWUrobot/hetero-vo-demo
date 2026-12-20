@@ -1,0 +1,45 @@
+[t=  0.0s] mode=external     v=4.00 m/s  pos err= 0.000 m  active pts=    0  kfs=0
+[t=  1.0s] mode=external     v=4.00 m/s  pos err= 0.000 m  active pts= 1485  kfs=4
+[t=  2.0s] mode=external     v=4.00 m/s  pos err= 0.000 m  active pts= 2340  kfs=7
+[t=  3.0s] mode=external     v=4.00 m/s  pos err= 0.000 m  active pts= 2543  kfs=10
+[t=  3.3s] guidance lost -> visual odometry; heading to bay-A at x=40 m
+[t=  4.0s] mode=visual       v=4.00 m/s  pos err= 0.004 m  active pts= 2021  kfs=14
+[t=  5.0s] mode=visual       v=4.00 m/s  pos err= 0.009 m  active pts= 2176  kfs=17
+[t=  6.0s] mode=visual       v=4.00 m/s  pos err= 0.011 m  active pts= 2427  kfs=20
+[t=  7.0s] mode=visual       v=4.00 m/s  pos err= 0.010 m  active pts= 1666  kfs=24
+[t=  8.0s] mode=visual       v=4.00 m/s  pos err= 0.007 m  active pts= 1779  kfs=27
+[t=  9.0s] mode=visual       v=3.55 m/s  pos err= 0.011 m  active pts= 2426  kfs=30
+[t= 10.0s] mode=visual       v=2.09 m/s  pos err= 0.061 m  active pts= 3050  kfs=32
+[t= 11.0s] mode=visual       v=0.00 m/s  pos err= 0.091 m  active pts= 2421  kfs=34
+{
+  "guidance_lost_at_s": 3.3000000000000003,
+  "distance_on_visual_odometry_m": 26.99671309650749,
+  "final_position_error_m": 0.08902643766609346,
+  "max_position_error_m": 0.09285046223877087,
+  "drift_percent": 0.3297676918958354,
+  "target_area": "bay-A",
+  "stopped_inside_safe_area": true,
+  "final_true_pose": [
+    39.54034537406238,
+    -3.3182647536299124,
+    0.06172833499451999
+  ],
+  "vo_stats": {
+    "seeds_converged": 22541,
+    "seeds_diverged": 23639,
+    "keyframes": 38,
+    "marginalised": 33,
+    "outliers_removed": 330
+  },
+  "timing": {
+    "frames": 115,
+    "accelerator_stream_s": 6.786263250047341,
+    "cpu_backend_s": 2.5327810717280954,
+    "serial_sum_s": 9.319044321775436,
+    "pipeline_wall_s": 6.839324174681678,
+    "acc.preprocess_s": 0.324483267380856,
+    "acc.track_frame_s": 5.478056261432357,
+    "acc.track_seeds_s": 0.9837237212341279,
+    "render_s": 38.15984118997585
+  }
+}

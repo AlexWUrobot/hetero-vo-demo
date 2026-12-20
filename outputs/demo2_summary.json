@@ -1,0 +1,179 @@
+{
+  "initial_gnss_error": {
+    "dx_m": 2.0,
+    "dy_m": -1.5,
+    "dyaw_deg": 4.0
+  },
+  "map_matches": 9,
+  "map_matches_accepted": 9,
+  "final_error_vo_plus_gnss_m": 2.5357571335257143,
+  "final_error_localized_m": 0.1745896705113415,
+  "mean_error_after_first_match": {
+    "vo_plus_gnss_m": 2.0638434263214136,
+    "localized_m": 0.09041997034152927
+  },
+  "final_yaw_error_deg": {
+    "vo_plus_gnss": 4.809296885642851,
+    "localized": 0.5204295017323329
+  },
+  "matches": [
+    {
+      "k": 20,
+      "accepted": true,
+      "measurement_error_m": 0.005359276161288546,
+      "fitness": 0.8831838137049055,
+      "rmse": 0.04568185354194542,
+      "n": 5239,
+      "alignment_correction_m": [
+        0.026102338864095367
+      ],
+      "duplicates_merged": 1814,
+      "photometric_rejected": 22,
+      "input_points": 9848,
+      "global_points": 8012
+    },
+    {
+      "k": 30,
+      "accepted": true,
+      "measurement_error_m": 0.008678333386270533,
+      "fitness": 0.928416485900217,
+      "rmse": 0.04310308277973968,
+      "n": 4610,
+      "alignment_correction_m": [
+        0.04328108693517624
+      ],
+      "duplicates_merged": 1705,
+      "photometric_rejected": 13,
+      "input_points": 8464,
+      "global_points": 6746
+    },
+    {
+      "k": 40,
+      "accepted": true,
+      "measurement_error_m": 0.019781253677215574,
+      "fitness": 0.9331049768285311,
+      "rmse": 0.043446157759401326,
+      "n": 4963,
+      "alignment_correction_m": [
+        0.06845032107292197
+      ],
+      "duplicates_merged": 1908,
+      "photometric_rejected": 22,
+      "input_points": 9273,
+      "global_points": 7343
+    },
+    {
+      "k": 50,
+      "accepted": true,
+      "measurement_error_m": 0.03177005160987159,
+      "fitness": 0.9336985266339252,
+      "rmse": 0.044933120859683116,
+      "n": 5294,
+      "alignment_correction_m": [
+        0.10596168864540856
+      ],
+      "duplicates_merged": 1903,
+      "photometric_rejected": 36,
+      "input_points": 9973,
+      "global_points": 8034
+    },
+    {
+      "k": 60,
+      "accepted": true,
+      "measurement_error_m": 0.09252863521902187,
+      "fitness": 0.9488930271053176,
+      "rmse": 0.05017184149740573,
+      "n": 4833,
+      "alignment_correction_m": [
+        0.26826649730161295
+      ],
+      "duplicates_merged": 1420,
+      "photometric_rejected": 76,
+      "input_points": 8641,
+      "global_points": 7145
+    },
+    {
+      "k": 70,
+      "accepted": true,
+      "measurement_error_m": 0.2418554977403097,
+      "fitness": 0.9364185110663984,
+      "rmse": 0.07818092074596926,
+      "n": 4970,
+      "alignment_correction_m": [
+        0.48315781607468145
+      ],
+      "duplicates_merged": 575,
+      "photometric_rejected": 423,
+      "input_points": 8267,
+      "global_points": 7269
+    },
+    {
+      "k": 80,
+      "accepted": true,
+      "measurement_error_m": 0.11133627819960795,
+      "fitness": 0.9134920634920635,
+      "rmse": 0.07298459372976183,
+      "n": 5040,
+      "alignment_correction_m": [
+        0.8030474735703659
+      ],
+      "duplicates_merged": 494,
+      "photometric_rejected": 553,
+      "input_points": 8367,
+      "global_points": 7320
+    },
+    {
+      "k": 90,
+      "accepted": true,
+      "measurement_error_m": 0.17332727536900552,
+      "fitness": 0.8689309322999772,
+      "rmse": 0.10532007737089175,
+      "n": 4387,
+      "alignment_correction_m": [
+        1.0606179176534483
+      ],
+      "duplicates_merged": 306,
+      "photometric_rejected": 508,
+      "input_points": 6798,
+      "global_points": 5984
+    },
+    {
+      "k": 100,
+      "accepted": true,
+      "measurement_error_m": 0.09981823124511315,
+      "fitness": 0.779023592618547,
+      "rmse": 0.12048107441110026,
+      "n": 4281,
+      "alignment_correction_m": [
+        1.416896013338544
+      ],
+      "duplicates_merged": 153,
+      "photometric_rejected": 361,
+      "input_points": 6070,
+      "global_points": 5556
+    }
+  ],
+  "timing": {
+    "front": {
+      "frames": 110,
+      "accelerator_stream_s": 8.03635527077131,
+      "cpu_backend_s": 2.5191586238797754,
+      "serial_sum_s": 10.555513894651085,
+      "pipeline_wall_s": 8.086940171197057,
+      "acc.preprocess_s": 0.31213749456219375,
+      "acc.track_frame_s": 6.7707279928727075,
+      "acc.track_seeds_s": 0.9534897833364084
+    },
+    "front-left": {
+      "frames": 110,
+      "accelerator_stream_s": 10.42363540676888,
+      "cpu_backend_s": 2.5113726357230917,
+      "serial_sum_s": 12.935008042491972,
+      "pipeline_wall_s": 10.49382864148356,
+      "acc.preprocess_s": 0.3084460749523714,
+      "acc.track_frame_s": 9.255085558979772,
+      "acc.track_seeds_s": 0.8601037728367373
+    }
+  },
+  "render_s": 61.890094589442015
+}

@@ -1,0 +1,41 @@
+prior map: 120458 points
+[frame   0] per-camera VO drift [m]: {'front': 0.0, 'front-left': 0.0}
+[frame  10] per-camera VO drift [m]: {'front': 0.003, 'front-left': 0.005}
+[frame  20] per-camera VO drift [m]: {'front': 0.004, 'front-left': 0.004}
+[frame  20] global cloud  9848 ->  8012 pts (merged 1814, rejected 22), ICP fitness=0.88 rmse=0.046 OK (match error 0.005 m, dx=+0.004 dy=+0.004)
+[frame  30] per-camera VO drift [m]: {'front': 0.011, 'front-left': 0.015}
+[frame  30] global cloud  8464 ->  6746 pts (merged 1705, rejected 13), ICP fitness=0.93 rmse=0.043 OK (match error 0.009 m, dx=-0.007 dy=+0.006)
+[frame  40] per-camera VO drift [m]: {'front': 0.026, 'front-left': 0.023}
+[frame  40] global cloud  9273 ->  7343 pts (merged 1908, rejected 22), ICP fitness=0.93 rmse=0.043 OK (match error 0.020 m, dx=-0.001 dy=-0.020)
+[frame  50] per-camera VO drift [m]: {'front': 0.052, 'front-left': 0.062}
+[frame  50] global cloud  9973 ->  8034 pts (merged 1903, rejected 36), ICP fitness=0.93 rmse=0.045 OK (match error 0.032 m, dx=+0.016 dy=-0.027)
+[frame  60] per-camera VO drift [m]: {'front': 0.09, 'front-left': 0.141}
+[frame  60] global cloud  8641 ->  7145 pts (merged 1420, rejected 76), ICP fitness=0.95 rmse=0.050 OK (match error 0.093 m, dx=+0.068 dy=-0.062)
+[frame  70] per-camera VO drift [m]: {'front': 0.146, 'front-left': 0.297}
+[frame  70] global cloud  8267 ->  7269 pts (merged 575, rejected 423), ICP fitness=0.94 rmse=0.078 OK (match error 0.242 m, dx=-0.188 dy=-0.153)
+[frame  80] per-camera VO drift [m]: {'front': 0.228, 'front-left': 0.597}
+[frame  80] global cloud  8367 ->  7320 pts (merged 494, rejected 553), ICP fitness=0.91 rmse=0.073 OK (match error 0.111 m, dx=-0.019 dy=-0.110)
+[frame  90] per-camera VO drift [m]: {'front': 0.344, 'front-left': 1.177}
+[frame  90] global cloud  6798 ->  5984 pts (merged 306, rejected 508), ICP fitness=0.87 rmse=0.105 OK (match error 0.173 m, dx=+0.173 dy=-0.013)
+[frame 100] per-camera VO drift [m]: {'front': 0.456, 'front-left': 2.323}
+[frame 100] global cloud  6070 ->  5556 pts (merged 153, rejected 361), ICP fitness=0.78 rmse=0.120 OK (match error 0.100 m, dx=+0.099 dy=-0.012)
+{
+  "initial_gnss_error": {
+    "dx_m": 2.0,
+    "dy_m": -1.5,
+    "dyaw_deg": 4.0
+  },
+  "map_matches": 9,
+  "map_matches_accepted": 9,
+  "final_error_vo_plus_gnss_m": 2.5357571335257143,
+  "final_error_localized_m": 0.1745896705113415,
+  "mean_error_after_first_match": {
+    "vo_plus_gnss_m": 2.0638434263214136,
+    "localized_m": 0.09041997034152927
+  },
+  "final_yaw_error_deg": {
+    "vo_plus_gnss": 4.809296885642851,
+    "localized": 0.5204295017323329
+  },
+  "render_s": 61.890094589442015
+}

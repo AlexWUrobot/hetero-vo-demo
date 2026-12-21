@@ -83,3 +83,29 @@ def test_vo_tracks_short_sequence():
     assert err < 0.1, err
     t = vo.timing_report()
     assert t["frames"] == 27 and t["cpu_backend_s"] > 0
+
+
+def test_backend_thread_error_is_reported_not_hung():
+    """A crash in the CPU worker must surface in the caller instead of dead-locking flush()."""
+    import pytest
+    from hetero_vo.backend import CpuBackend
+
+    be = CpuBackend(PinholeCamera())
+    be.step = lambda res: (_ for _ in ()).throw(ValueError("boom"))
+    be.start()
+    be.submit(object())
+    with pytest.raises(RuntimeError, match="back-end thread failed"):
+        be.flush()
+    be.stop()
+
+
+def test_write_ply_roundtrip(tmp_path):
+    from hetero_vo.io_utils import write_ply
+
+    X = np.array([[0.0, 1.0, 2.0], [3.5, -4.25, 5.0]])
+    p = tmp_path / "c.ply"
+    write_ply(p, X, np.array([10.0, 300.0]))
+    lines = p.read_text().splitlines()
+    assert "element vertex 2" in lines and lines[-1].split()[3:] == ["255"] * 3
+    body = np.loadtxt(lines[lines.index("end_header") + 1:])
+    assert np.allclose(body[:, :3], X, atol=1e-4)

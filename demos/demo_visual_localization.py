@@ -109,8 +109,8 @@ def main():
             if accepted:
                 T_map_odom_est = T_icp
                 filt.update(z)
-            meas_err = float(np.hypot(*(z[:2] - planar_pose(T_mv_true)[:2])))
-            ex_, ey_ = (z[:2] - planar_pose(T_mv_true)[:2])
+            ex_, ey_ = z[:2] - planar_pose(T_mv_true)[:2]
+            meas_err = float(np.hypot(ex_, ey_))
             matches.append(dict(k=k, accepted=accepted, measurement_error_m=meas_err, **info, **bstats))
             print(f"[frame {k:3d}] global cloud {bstats['input_points']:5d} -> {bstats['global_points']:5d} pts "
                   f"(merged {bstats['duplicates_merged']}, rejected {bstats['photometric_rejected']}), "
@@ -141,8 +141,8 @@ def main():
         "map_matches_accepted": int(sum(m["accepted"] for m in matches)),
         "final_error_vo_plus_gnss_m": float(e_vg[-1]),
         "final_error_localized_m": float(e_lc[-1]),
-        "mean_error_after_first_match": {"vo_plus_gnss_m": float(e_vg[after].mean()) if first else None,
-                                         "localized_m": float(e_lc[after].mean()) if first else None},
+        "mean_error_after_first_match": {"vo_plus_gnss_m": float(e_vg[after].mean()) if first is not None else None,
+                                         "localized_m": float(e_lc[after].mean()) if first is not None else None},
         "final_yaw_error_deg": {"vo_plus_gnss": float(np.rad2deg(abs(wrap_angle(vg[-1, 2] - true[-1, 2])))),
                                 "localized": float(np.rad2deg(abs(wrap_angle(lc[-1, 2] - true[-1, 2]))))},
         "matches": matches,

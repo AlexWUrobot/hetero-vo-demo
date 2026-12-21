@@ -123,7 +123,7 @@ def main():
     with open(os.path.join(args.out, "demo1_summary.json"), "w") as f:
         json.dump(summary, f, indent=2, default=float)
 
-    X, I, _ = vo.backend.cloud.arrays()
+    X, I, _, _ = vo.backend.cloud_arrays()
     write_ply(os.path.join(args.out, "demo1_pointcloud.ply"), X, I)
     plot(args.out, log, true, est, err, fail_idx, areas, area, X, cam, vo, snapshot)
 

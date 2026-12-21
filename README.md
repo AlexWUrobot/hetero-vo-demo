@@ -1,5 +1,7 @@
 # hetero-vo-demo
 
+[![tests](https://github.com/AlexWUrobot/hetero-vo-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/AlexWUrobot/hetero-vo-demo/actions/workflows/tests.yml)
+
 **Illustrative Python demo of two autonomous-driving patents:**
 
 | Patent | Title | Demo |

@@ -84,6 +84,7 @@ class CpuBackend:
         self.stats = {"seeds_converged": 0, "seeds_diverged": 0, "keyframes": 0, "marginalised": 0}
         self._q = queue.Queue(maxsize=4)
         self._thread = None
+        self._error = None              # exception raised in the worker thread, re-raised in the caller
         self._next_kf = 0
 
     # ------------------------------------------------------------ threading
@@ -94,13 +95,23 @@ class CpuBackend:
     def _run(self):
         while True:
             item = self._q.get()
-            if item is None:
+            try:
+                if item is None:
+                    return
+                if self._error is None:      # after a failure, drain the queue without work
+                    self.step(item)
+            except BaseException as e:      # noqa: BLE001 -- surfaced to the caller by _raise_if_failed
+                self._error = e
+            finally:
                 self._q.task_done()
-                return
-            self.step(item)
-            self._q.task_done()
+
+    def _raise_if_failed(self):
+        if self._error is not None:
+            err, self._error = self._error, None
+            raise RuntimeError("CPU back-end thread failed") from err
 
     def submit(self, res):
+        self._raise_if_failed()
         if self._thread is None:
             self.step(res)
         else:
@@ -109,6 +120,7 @@ class CpuBackend:
     def flush(self):
         if self._thread is not None:
             self._q.join()
+        self._raise_if_failed()
 
     def stop(self):
         if self._thread is not None:
